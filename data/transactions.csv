@@ -1,0 +1,7 @@
+id,timestamp,amount,merchant,country
+1,2026-12-01 14:22,42.50,Grocery Mart,US
+2,2026-12-01 03:10,899.00,ElectroHub,US
+3,2026-12-01 03:12,899.00,ElectroHub,US
+4,2026-12-02 11:05,15.00,Coffee Spot,NG
+5,2026-12-02 18:40,60.25,Gas Station,US
+6,2026-12-03 09:15,38.00,Pharmacy Plus,US
