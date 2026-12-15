@@ -3,16 +3,20 @@ import sys
 from pathlib import Path
 
 
-def read_csv_from_floder(folder_name, file_name) -> list[dict]:
+def load_transactions_from_csvFile(folder_name, file_name) -> list[dict]:
     script_dir = Path(__file__).resolve().parent
     file_path = script_dir / folder_name / file_name
 
     if not file_path.exists():
         raise FileNotFoundError(f"Could not find the csv file")
     
+    data = []
     with file_path.open(mode='r', newline= "", encoding="utf-8") as infile:
         reader = csv.DictReader(infile)
-        data = list(reader)
+        for row in reader:
+            txn_amount = row["amount"].replace("$", "").replace(",", "").strip()
+            row["amount"] = float(txn_amount) if txn_amount else 0.0
+            data.append(row)
 
     return data
 
@@ -22,12 +26,12 @@ def main():
     filename = "transactions.csv"
 
     try:
-        records = read_csv_from_floder(folder, filename)
+        records = load_transactions_from_csvFile(folder, filename)
 
         # Print out the results
         print(f"Successfully loaded {len(records)} rows.\n")
         for row in records:
-            print(row)
+            print(row["amount"], type(row["amount"]), row)
         # Print out the error 
     except FileNotFoundError as error:
         print(f"Error: {error}")
